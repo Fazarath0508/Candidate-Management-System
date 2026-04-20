@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Sidebar from "./Components/Sidebar";
+import TopNav from "./Components/TopNav";
+import Header from "./Components/Header";
+import KanbanBoard from "./Components/KanbanBoard";
+import RightRail from "./Components/RightRail";
+import "./App.css";
 
 function App() {
+  const [showCreateModal, setShowCreateModal] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-layout">
+      <div className="main-area">
+        <TopNav />
+        <div className="content-row">
+          <Sidebar />
+          <div className="page-body">
+            <Header onOpenCreate={() => setShowCreateModal(true)} />
+            <KanbanBoard
+              showCreateModal={showCreateModal}
+              onCloseCreate={() => setShowCreateModal(false)}
+            />
+          </div>
+          <RightRail />
+        </div>
+      </div>
     </div>
   );
 }

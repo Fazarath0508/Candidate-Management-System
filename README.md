@@ -1,70 +1,152 @@
-# Getting Started with Create React App
+# ZeloraTech - Candidate Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack web application for managing job candidates using a Kanban-style board. Track candidates through different application stages with an intuitive drag-and-drop interface.
+
+## Project Overview
+
+ZeloraTech is a candidate management system consisting of:
+- **Frontend**: React.js application with a Kanban board UI
+- **Backend**: Node.js/Express REST API with in-memory data storage
+
+## Prerequisites
+
+- Node.js (v14 or higher)
+- npm (v6 or higher)
+
+## Setup Instructions
+
+### 1. Install Dependencies
+
+#### Frontend Dependencies
+```bash
+npm install
+```
+
+#### Backend Dependencies
+```bash
+cd server
+npm install
+cd ..
+```
+
+### 2. Run the Application
+
+#### Option A: Run Both Frontend and Backend Concurrently
+From the root directory:
+```bash
+npm run dev
+```
+This will start both the React frontend (port 3000) and Express backend (port 5000).
+
+#### Option B: Run Frontend and Backend Separately
+
+**Backend:**
+```bash
+npm run server
+```
+The API will be available at http://localhost:5000
+
+**Frontend** (in a new terminal):
+```bash
+npm start
+```
+The application will open at http://localhost:3000
 
 ## Available Scripts
 
-In the project directory, you can run:
+### Root Directory
+- `npm start` - Start React frontend in development mode
+- `npm run server` - Start Express backend server
+- `npm run dev` - Run both frontend and backend concurrently
+- `npm run build` - Build React app for production
+- `npm test` - Run React tests
 
-### `npm start`
+### Server Directory
+```bash
+cd server
+npm test
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Architecture
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Frontend (`/src`)
+- **App.js**: Main application component
+- **Components/**: React components for UI
+  - Dashboard: Main page layout
+  - KanbanBoard: Kanban board container
+  - StageColumn: Individual stage columns
+  - CandidateCard: Candidate card component
+  - Sidebar, TopNav, RightRail: Navigation components
+- **Data/**: Candidate data
+- **Utils/**: Utility functions
 
-### `npm test`
+### Backend (`/server`)
+- **index.js**: Express server with REST API endpoints
+- **data.js**: Initial candidate data
+- **candidateSeed.js**: Data seeding utilities
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## API Endpoints
 
-### `npm run build`
+The backend provides the following REST API endpoints:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### GET Endpoints
+- `GET /api/candidates` - Get all candidates (with optional filtering, sorting, pagination)
+  - Query parameters: `stage`, `sortBy`, `order`, `page`, `limit`
+- `GET /api/candidates/:id` - Get a specific candidate
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### POST Endpoints
+- `POST /api/candidates` - Create a new candidate
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### PUT Endpoints
+- `PUT /api/candidates/:id` - Update candidate details
 
-### `npm run eject`
+### PATCH Endpoints
+- `PATCH /api/candidates/:id/stage` - Update candidate stage (for drag-and-drop)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### DELETE Endpoints
+- `DELETE /api/candidates/:id` - Delete a candidate
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Assumptions and Decisions
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Data Storage
+- **In-Memory Storage**: The backend uses in-memory storage for simplicity. Data is reset when the server restarts. No database is configured as this is a prototype/demo application.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Frontend Architecture
+- **Component-Based Design**: React components are organized by feature/functionality
+- **State Management**: Props are used for state management. For production, Redux or Context API would be recommended.
 
-## Learn More
+### Port Configuration
+- **Frontend**: Runs on port 3000 (React default)
+- **Backend**: Runs on port 5000
+- **Proxy**: The React app is configured with a proxy to the backend API (see `package.json`)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### CORS
+- CORS is enabled on the backend to allow cross-origin requests from the React frontend running on a different port.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Data Model
+- Candidates have the following properties:
+  - `id`: Unique identifier
+  - `name`: Candidate name
+  - `stage`: Application stage (Applying Period, Initial Review, Screening, etc.)
+  - `appliedAt`: Date of application
+  - `score`: Candidate score/rating
+  - `isReferred`: Referral status
+  - `assessmentStatus`: Status of assessment (Pending, Completed)
+  - `avatar`: Candidate avatar/initials
 
-### Code Splitting
+## Browser Support
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The application supports all modern browsers (Chrome, Firefox, Safari, Edge).
 
-### Analyzing the Bundle Size
+## Future Enhancements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Add persistent database (MongoDB, PostgreSQL)
+- Implement user authentication and authorization
+- Add advanced filtering and search capabilities
+- Implement real-time updates with WebSockets
+- Add data export functionality
+- Create mobile-responsive design improvements
 
-### Making a Progressive Web App
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+ISC
