@@ -53,7 +53,7 @@ function TopNav() {
         {/* User avatar */}
         <img
           className="topnav-avatar"
-          src="https://i.pravatar.cc/150?img=11"
+          src="/my-photo.jpg"
           alt="User avatar"
         />
       </div>
